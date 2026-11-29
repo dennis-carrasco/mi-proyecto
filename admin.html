@@ -169,11 +169,15 @@
                 mostrarDashboard(session.user.email);
             }
 
-            supabaseClient.auth.onAuthStateChange((_event, newSession) => {
-                if (newSession?.user) {
-                    mostrarDashboard(newSession.user.email);
-                } else {
+            supabaseClient.auth.onAuthStateChange((event, newSession) => {
+                if (event === 'SIGNED_OUT' || !newSession?.user) {
                     ocultarDashboard();
+                } else if (event === 'SIGNED_IN') {
+                    setTimeout(() => {
+                        if (document.getElementById('adminDashboard').classList.contains('hidden')) {
+                            mostrarDashboard(newSession.user.email);
+                        }
+                    }, 0);
                 }
             });
         });
@@ -385,7 +389,7 @@
                         <td class="p-4">${esc(m.celular || '-')}</td>
                         <td class="p-4">
                             ${m.voucher_url
-                                ? `<button type="button" onclick='abrirVoucher(${voucherSeguro})' class="text-blue-600 font-bold underline"><i class="fa-solid fa-file-image mr-1"></i> Ver</button>`
+                                ? `<button type="button" onclick="abrirVoucher(${esc(voucherSeguro)})" class="text-blue-600 font-bold underline"><i class="fa-solid fa-file-image mr-1"></i> Ver</button>`
                                 : '<span class="text-slate-400">Sin voucher</span>'}
                         </td>
                         <td class="p-4">
@@ -394,10 +398,10 @@
                             </span>
                         </td>
                         <td class="p-4 text-center space-x-1 whitespace-nowrap">
-                            <button type="button" onclick='cambiarEstado(${idSeguro}, "aprobado")' title="Aprobar matrícula" class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white transition"><i class="fa-solid fa-check"></i></button>
-                            <button type="button" onclick='cambiarEstado(${idSeguro}, "rechazado")' title="Rechazar matrícula" class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-600 hover:text-white transition"><i class="fa-solid fa-xmark"></i></button>
-                            <button type="button" onclick='prepararCorreoPorId(${idSeguro})' title="✉️ Notificar por Correo" class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white transition"><i class="fa-solid fa-envelope"></i></button>
-                            <button type="button" onclick='eliminarRegistroPorId(${idSeguro})' title="Eliminar registro" class="w-8 h-8 rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white transition"><i class="fa-solid fa-trash"></i></button>
+                            <button type="button" onclick="cambiarEstado(${esc(idSeguro)}, 'aprobado')" title="Aprobar matrícula" class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white transition"><i class="fa-solid fa-check"></i></button>
+                            <button type="button" onclick="cambiarEstado(${esc(idSeguro)}, 'rechazado')" title="Rechazar matrícula" class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-600 hover:text-white transition"><i class="fa-solid fa-xmark"></i></button>
+                            <button type="button" onclick="prepararCorreoPorId(${esc(idSeguro)})" title="✉️ Notificar por Correo" class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white transition"><i class="fa-solid fa-envelope"></i></button>
+                            <button type="button" onclick="eliminarRegistroPorId(${esc(idSeguro)})" title="Eliminar registro" class="w-8 h-8 rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white transition"><i class="fa-solid fa-trash"></i></button>
                         </td>
                     </tr>
                 `;
@@ -498,3 +502,5 @@
     </script>
 </body>
 </html>
+
+

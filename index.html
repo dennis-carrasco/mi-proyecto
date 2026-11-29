@@ -28,7 +28,7 @@ section[id]{scroll-margin-top:6rem}
 
 <div class="bg-mar text-white text-xs py-2 px-4">
  <div class="max-w-7xl mx-auto flex justify-between gap-3">
-  <span><i class="fa-solid fa-graduation-cap mr-1"></i> CETPRO oficial MINEDU · Ciclo 2026</span>
+  <span><i class="fa-solid fa-graduation-cap mr-1"></i> CETPRO oficial MINEDU · Ciclo <span class="anio-actual">2026</span></span>
   <a href="tel:979232321" class="hover:text-sol"><i class="fa-solid fa-phone mr-1"></i> 979232321</a>
  </div>
 </div>
@@ -65,15 +65,15 @@ section[id]{scroll-margin-top:6rem}
 <section id="inicio" class="relative bg-mar text-white overflow-hidden">
  <div class="absolute inset-0 opacity-20" style="background:radial-gradient(circle at 85% 20%,#0E8F8A,transparent 55%)"></div>
  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-12 lg:pt-24">
-  <p class="inline-flex items-center gap-2 text-sm bg-white/10 px-4 py-1.5 rounded-full mb-6"><span class="w-2 h-2 rounded-full bg-sol animate-pulse"></span>Matrículas abiertas · Ciclo 2026</p>
+  <p class="inline-flex items-center gap-2 text-sm bg-white/10 px-4 py-1.5 rounded-full mb-6"><span class="w-2 h-2 rounded-full bg-sol animate-pulse"></span>Matrículas abiertas · Ciclo <span class="anio-actual">2026</span></p>
   <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-7xl leading-[1.05] max-w-4xl">Aprende un oficio con certificación oficial y entra al mundo laboral.</h1>
   <p class="mt-6 text-lg text-blue-100 max-w-2xl">Educación técnico-productiva modular y práctica, bajo los estándares del Ministerio de Educación. Pre-inscríbete desde tu celular.</p>
   <div class="mt-9 flex flex-col sm:flex-row gap-3">
-   <button type="button" onclick="abrirModal()" class="btn px-8 py-4 bg-sol text-mar font-bold rounded-lg hover:bg-amber-400">Pre-inscribirme ahora</button>
-   <a href="#programas" class="btn px-8 py-4 text-center border border-white/40 font-bold rounded-lg hover:bg-white/10">Ver los 7 programas</a>
+   <button type="button" onclick="abrirModal()" class="btn px-8 py-4 bg-sol text-mar font-bold rounded-lg hover:bg-amber-400">Inscribirme ahora</button>
+   <a href="#programas" class="btn px-8 py-4 text-center border border-white/40 font-bold rounded-lg hover:bg-white/10">Ver los 8 programas</a>
   </div>
   <div class="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl text-sm">
-   <div class="bg-white/10 rounded-xl p-4"><p class="font-display font-bold text-2xl">7</p>programas de estudio</div>
+   <div class="bg-white/10 rounded-xl p-4"><p class="font-display font-bold text-2xl">8</p>programas de estudio</div>
    <div class="bg-white/10 rounded-xl p-4"><p class="font-display font-bold text-2xl">100%</p>proceso digital</div>
    <div class="bg-white/10 rounded-xl p-4"><p class="font-display font-bold text-2xl">MINEDU</p>valor oficial</div>
    <div class="bg-white/10 rounded-xl p-4"><p class="font-display font-bold text-2xl">Opcional</p>pago de certificación</div>
@@ -138,7 +138,7 @@ section[id]{scroll-margin-top:6rem}
 </main>
 
 <footer class="bg-slate-900 text-slate-400 py-10 text-center text-sm px-4">
- &copy; 2026 CETPRO N.° 014 “José Olaya Balandra” - Desarrollado por Dennis Denilson Carrasco Marchan (IG: @dennis_14_16)
+ &copy; <span class="anio-actual">2026</span> CETPRO N.° 014 “José Olaya Balandra” - Desarrollado por Dennis Denilson Carrasco Marchan (IG: @dennis_14_16)
 </footer>
 
 <button type="button" id="fabInscribir" onclick="abrirModal()" class="btn sm:hidden fixed bottom-4 right-4 z-30 px-5 py-3 bg-sol text-mar font-bold rounded-full shadow-xl"><i class="fa-solid fa-user-plus mr-2"></i>Inscribirme</button>
@@ -148,7 +148,7 @@ section[id]{scroll-margin-top:6rem}
  <div class="bg-white rounded-3xl shadow-2xl max-w-xl w-full p-6 sm:p-8 relative my-4">
   <button type="button" onclick="cerrarModal()" class="absolute top-4 right-4 w-10 h-10 text-slate-400 hover:text-slate-700" aria-label="Cerrar"><i class="fa-solid fa-xmark text-lg"></i></button>
   <span class="px-3 py-1 rounded-full bg-ola/10 text-ola text-xs font-semibold">Ficha única de registro</span>
-  <h2 id="tituloModal" class="font-display font-bold text-2xl text-mar mt-2">Solicitud de preinscripción 2026</h2>
+  <h2 id="tituloModal" class="font-display font-bold text-2xl text-mar mt-2">Solicitud de preinscripción <span class="anio-actual">2026</span></h2>
   <p id="descModal" class="text-sm text-slate-500 mb-5">Ingresa tus datos personales oficiales para solicitar tu matrícula en el CETPRO N.° 014.</p>
 
   <form id="formMatricula" novalidate class="space-y-4">
@@ -215,12 +215,13 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt
 /* ===== Catálogo único ===== */
 const PROGRAMAS = [
  {cod:'J2662-1-001',n:'Soporte Técnico de Servicios e Infraestructura Tecnológica',d:'Nivel Auxiliar Técnico. Especialización en monitoreo, mantenimiento y servicios preventivos en infraestructuras TIC.',c:'40',h:'950',img:'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&q=80&w=600',area:'Tecnología',ico:'💻'},
- {cod:'J2662-2-002',n:'Plataformas y Servicios de Tecnologías de la Información',d:'Nivel Técnico. Gestión integral de infraestructura de TI, desarrollo de sistemas corporativos y gestión digital.',c:'80',h:'1,760',img:'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=600',area:'Tecnología',ico:'🖥️'},
+ {cod:'J2662-2-002',n:'Infraestructura y Servicios de Tecnologías de la Información',d:'Nivel Técnico. Gestión integral de infraestructura de TI, desarrollo de sistemas corporativos y gestión digital.',c:'80',h:'1,760',img:'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=600',area:'Tecnología',ico:'🖥️'},
  {cod:'C0714-1-003',n:'Corte y Ensamblaje',d:'Nivel Auxiliar Técnico. Tizado, tendido, corte y ensamblaje especializado de prendas de vestir de alta calidad.',c:'40',h:'950',img:'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&q=80&w=600',area:'Confección',ico:'🧵'},
  {cod:'C0714-1-002',n:'Bordado de Prendas de Vestir',d:'Nivel Auxiliar Técnico. Diseño, bordado computarizado y manual con acabados especializados en alta costura.',c:'40',h:'950',img:'https://images.unsplash.com/photo-1605518216938-7c31b7b14ad0?auto=format&fit=crop&q=80&w=600',area:'Confección',ico:'🪡'},
  {cod:'M2969-1-001',n:'Asistencia en Contabilidad',d:'Nivel Auxiliar Técnico. Gestión contable operativa, libros de registro y asistencia financiera empresarial.',c:'40',h:'950',img:'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=600',area:'Gestión',ico:'📊'},
  {cod:'S3496-1-001',n:'Peluquería y Barbería',d:'Nivel Auxiliar Técnico. Técnicas modernas de corte, estilismo, tratamiento capilar y barbería profesional.',c:'40',h:'950',img:'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&q=80&w=600',area:'Servicios',ico:'💈'},
- {cod:'C0610-1-001',n:'Panadería y Pastelería',d:'Nivel Auxiliar Técnico. Acondicionamiento, mezclado, moldeado y tratamiento térmico de productos alimenticios.',c:'40',h:'1,056',img:'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=600',area:'Alimentos',ico:'🥐'}
+ {cod:'C0610-1-001',n:'Panadería y Pastelería',d:'Nivel Auxiliar Técnico. Acondicionamiento, mezclado, moldeado y tratamiento térmico de productos alimenticios.',c:'40',h:'1,056',img:'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=600',area:'Alimentos',ico:'🥐'},
+ {cod:'Por confirmar',n:'Artesanía y Manualidades',d:'Nivel Auxiliar Técnico. Formación en 4 módulos (1,060 horas totales): Decoración de Eventos Especiales (250 h), Cerámica al Frío (280 h), Artículos Decorativos para el Hogar (280 h) y Juguetería (250 h).',c:'40',h:'1,060',img:'https://images.unsplash.com/photo-1422246358533-95dcd3d48961?auto=format&fit=crop&q=80&w=600',area:'Artesanía',ico:'🎨'}
 ];
 const valorPrograma = p => `${p.n} (${p.cod})`;
 const imgW = (u, w) => u.replace('w=600', 'w=' + w);
@@ -296,13 +297,13 @@ function abrirModal(valor = ''){
  limpiarEstado();
  if (!enviando) { const b = $('btnEnviar'); b.disabled = false; b.innerHTML = HTML_BTN; }
  modal.classList.remove('hidden'); modal.classList.add('flex');
- fondoPagina().forEach(el => el.inert = true);
+ fondoPagina().forEach(el => { el.inert = true; });
  document.body.style.overflow = 'hidden';
  setTimeout(() => $(valor ? 'nombre' : 'programa').focus(), 50);
 }
 function cerrarModal(){
  modal.classList.add('hidden'); modal.classList.remove('flex');
- fondoPagina().forEach(el => el.inert = false);
+ fondoPagina().forEach(el => { el.inert = false; });
  document.body.style.overflow = '';
  if (focoPrevio && focoPrevio.focus) focoPrevio.focus();
 }
@@ -422,9 +423,8 @@ async function procesarFormulario(e){
  enviando = true;
  const btn = $('btnEnviar'); btn.disabled = true;
  btn.innerHTML = '<i class="fas fa-spinner animate-spin" aria-hidden="true"></i> Enviando...';
- let ok = false;
+ let ok = false, subido = false;
  try {
-  // 1. Obtener el periodo activo automáticamente antes de registrar
   const { data: periodoActivo, error: errorPeriodo } = await supabaseClient
    .from('periodos')
    .select('id')
@@ -441,38 +441,39 @@ async function procesarFormulario(e){
    const problema = await validarArchivo(file);
    if (problema) { $('inputVoucher').setAttribute('aria-invalid', 'true'); mostrarEstado(problema, false); enviando = false; btn.disabled = false; btn.innerHTML = HTML_BTN; return; }
    voucherUrl = refVoucher(await subirVoucher(file, d.dni));
+   subido = true;
   }
 
-  // 2. Insertar la matrícula vinculada al periodo_id activo
   const { error } = await supabaseClient.from('matriculas').insert([{
    nombre_completo: d.nombre, dni: d.dni, celular: d.celular, correo: d.correo, edad: d.edad,
    grado: d.grado, programa: d.programa, pago_opcional: d.pago, voucher_url: voucherUrl, estado_aprobado: 'pendiente',
    periodo_id: periodoActivo.id
   }]);
-
   if (error) throw error;
-  ok = true;
-  mostrarEstado('¡Listo! Tu solicitud de preinscripción fue registrada como pendiente.', true);
-  $('formMatricula').reset();
-  alternarVoucher();
-  voucherSubido = null;
+  ok = true; voucherSubido = null;
+  mostrarEstado('¡Solicitud enviada con éxito! Nos comunicaremos contigo pronto a tu correo.', true);
+  $('formMatricula').reset(); alternarVoucher();
+  setTimeout(cerrarModal, 3500);
  } catch (err) {
   console.error(err);
-  const msgPropio = err && err.message && err.message.startsWith('No hay un periodo académico activo')
-   ? err.message
-   : mensajeError(err);
-  mostrarEstado(msgPropio, false);
+  const mensajePropio = err && typeof err.message === 'string' && err.message.includes('periodo académico');
+  mostrarEstado(mensajePropio ? err.message : mensajeError(err), false);
  } finally {
   enviando = false;
   btn.disabled = false;
   btn.innerHTML = HTML_BTN;
-  if (ok) {
-   setTimeout(() => cerrarModal(), 1500);
-  }
  }
 }
-
 $('formMatricula').addEventListener('submit', procesarFormulario);
+</script>
+
+<!-- Año automático (ciclo actual según el año del sistema) -->
+<script>
+(function(){
+ var anio = String(new Date().getFullYear());
+ document.querySelectorAll('.anio-actual').forEach(function(el){ el.textContent = anio; });
+ document.title = document.title.replace('2026', anio);
+})();
 </script>
 
 <!--Start of Tawk.to Script-->
