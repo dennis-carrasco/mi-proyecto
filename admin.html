@@ -118,6 +118,7 @@
                                 <th class="p-4">Fecha</th>
                                 <th class="p-4">Postulante</th>
                                 <th class="p-4">DNI</th>
+                                <th class="p-4">Edad</th>
                                 <th class="p-4">Programa</th>
                                 <th class="p-4">Periodo</th>
                                 <th class="p-4">Celular</th>
@@ -127,7 +128,7 @@
                             </tr>
                         </thead>
                         <tbody id="tablaMatriculas" class="divide-y divide-slate-100">
-                            <tr><td colspan="9" class="p-6 text-center text-slate-400">Cargando registros...</td></tr>
+                            <tr><td colspan="10" class="p-6 text-center text-slate-400">Cargando registros...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -361,7 +362,7 @@
         function renderizarTabla(lista) {
             const tbody = document.getElementById('tablaMatriculas');
             if (lista.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="9" class="p-6 text-center text-slate-400">No hay inscripciones registradas en este periodo.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="10" class="p-6 text-center text-slate-400">No hay inscripciones registradas en este periodo.</td></tr>`;
                 return;
             }
 
@@ -384,6 +385,7 @@
                         <td class="p-4 text-slate-500">${fechaTexto}</td>
                         <td class="p-4 font-bold text-slate-900">${esc(m.nombre_completo || 'Sin nombre')}</td>
                         <td class="p-4 font-mono">${esc(m.dni || '-')}</td>
+                        <td class="p-4 text-slate-700">${esc(m.edad ?? '-')}</td>
                         <td class="p-4 text-slate-600">${esc(m.programa || '-')}</td>
                         <td class="p-4"><span class="bg-slate-100 text-slate-700 font-semibold px-2 py-1 rounded text-[11px]">${esc(m.periodos ? m.periodos.nombre : 'S/P')}</span></td>
                         <td class="p-4">${esc(m.celular || '-')}</td>
@@ -502,5 +504,4 @@
     </script>
 </body>
 </html>
-
 
