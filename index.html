@@ -12,6 +12,8 @@
 <script>tailwind.config={theme:{extend:{colors:{mar:'#0C2D57',ola:'#0E8F8A',sol:'#F5B83D',brisa:'#F3F7FA'},fontFamily:{display:['Bricolage Grotesque','sans-serif'],body:['Figtree','sans-serif']}}}}</script>
 <style>
 body{font-family:'Figtree',sans-serif}
+.hero-video-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(12,45,87,.78) 0%,rgba(12,45,87,.62) 55%,rgba(14,143,138,.55) 100%);pointer-events:none;z-index:1}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 .pcard img{transition:transform .5s ease}.pcard:hover img{transform:scale(1.06)}
@@ -62,21 +64,24 @@ section[id]{scroll-margin-top:6rem}
 
 <main class="flex-grow">
 
-<section id="inicio" class="relative bg-mar text-white overflow-hidden">
- <div class="absolute inset-0 opacity-20" style="background:radial-gradient(circle at 85% 20%,#0E8F8A,transparent 55%)"></div>
- <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-12 lg:pt-24">
-  <p class="inline-flex items-center gap-2 text-sm bg-white/10 px-4 py-1.5 rounded-full mb-6"><span class="w-2 h-2 rounded-full bg-sol animate-pulse"></span>Matrículas abiertas · Ciclo <span class="anio-actual">2026</span></p>
-  <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-7xl leading-[1.05] max-w-4xl">Aprende un oficio con certificación oficial y entra al mundo laboral.</h1>
-  <p class="mt-6 text-lg text-blue-100 max-w-2xl">Educación técnico-productiva modular y práctica, bajo los estándares del Ministerio de Educación. Pre-inscríbete desde tu celular.</p>
+<section id="inicio" class="relative bg-mar text-white overflow-hidden min-h-[540px] lg:min-h-[620px] flex items-center">
+ <video id="heroVideo" class="hero-video-bg" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+  <source src="hero1.mp4" type="video/mp4">
+ </video>
+ <div class="hero-overlay" aria-hidden="true"></div>
+ <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-12 lg:pt-24 w-full">
+  <p class="inline-flex items-center gap-2 text-sm bg-white/15 backdrop-blur-sm px-4 py-1.5 rounded-full mb-6"><span class="w-2 h-2 rounded-full bg-sol animate-pulse"></span>Matrículas abiertas · Ciclo <span class="anio-actual">2026</span></p>
+  <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-7xl leading-[1.05] max-w-4xl drop-shadow">Aprende un oficio con certificación oficial y entra al mundo laboral.</h1>
+  <p class="mt-6 text-lg text-blue-50 max-w-2xl drop-shadow-sm">Educación técnico-productiva modular y práctica, bajo los estándares del Ministerio de Educación. Pre-inscríbete desde tu celular.</p>
   <div class="mt-9 flex flex-col sm:flex-row gap-3">
-   <button type="button" onclick="abrirModal()" class="btn px-8 py-4 bg-sol text-mar font-bold rounded-lg hover:bg-amber-400">Inscribirme ahora</button>
-   <a href="#programas" class="btn px-8 py-4 text-center border border-white/40 font-bold rounded-lg hover:bg-white/10">Ver los 8 programas</a>
+   <button type="button" onclick="abrirModal()" class="btn px-8 py-4 bg-sol text-mar font-bold rounded-lg hover:bg-amber-400 shadow-lg">Inscribirme ahora</button>
+   <a href="#programas" class="btn px-8 py-4 text-center border border-white/50 bg-slate-950/30 font-bold rounded-lg hover:bg-white/15">Ver los 8 programas</a>
   </div>
   <div class="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl text-sm">
-   <div class="bg-white/10 rounded-xl p-4"><p class="font-display font-bold text-2xl">8</p>programas de estudio</div>
-   <div class="bg-white/10 rounded-xl p-4"><p class="font-display font-bold text-2xl">100%</p>proceso digital</div>
-   <div class="bg-white/10 rounded-xl p-4"><p class="font-display font-bold text-2xl">MINEDU</p>valor oficial</div>
-   <div class="bg-white/10 rounded-xl p-4"><p class="font-display font-bold text-2xl">Opcional</p>pago de certificación</div>
+   <div class="bg-slate-950/40 backdrop-blur-sm border border-white/15 rounded-xl p-4"><p class="font-display font-bold text-2xl">8</p>programas de estudio</div>
+   <div class="bg-slate-950/40 backdrop-blur-sm border border-white/15 rounded-xl p-4"><p class="font-display font-bold text-2xl">100%</p>proceso digital</div>
+   <div class="bg-slate-950/40 backdrop-blur-sm border border-white/15 rounded-xl p-4"><p class="font-display font-bold text-2xl">MINEDU</p>valor oficial</div>
+   <div class="bg-slate-950/40 backdrop-blur-sm border border-white/15 rounded-xl p-4"><p class="font-display font-bold text-2xl">Opcional</p>pago de certificación</div>
   </div>
  </div>
 </section>
@@ -214,6 +219,27 @@ catch (err) { console.error('No se pudo iniciar Supabase:', err); }
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+/* ===== Autoplay de vídeo de fondo con respaldo móvil ===== */
+(function(){
+ const vid = $('heroVideo');
+ if (!vid) return;
+ vid.muted = true;
+ const intentarPlay = () => {
+  const p = vid.play();
+  if (p && typeof p.catch === 'function') {
+   p.catch(() => {});
+  }
+ };
+ if (document.readyState === 'complete' || document.readyState === 'interactive') {
+  intentarPlay();
+ } else {
+  document.addEventListener('DOMContentLoaded', intentarPlay, { once: true });
+ }
+ document.addEventListener('touchstart', () => {
+  if (vid.paused) intentarPlay();
+ }, { passive: true, once: true });
+})();
 
 /* ===== Catálogo único ===== */
 const PROGRAMAS = [
